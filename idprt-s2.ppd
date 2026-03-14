@@ -1,0 +1,102 @@
+*PPD-Adobe: "4.3"
+*%%%% PPD file for iDPRT S2 / CTP500 thermal label printer.
+*%%%% https://github.com/YOUR_USERNAME/idprt-s2-cups
+*FormatVersion: "4.3"
+*FileVersion: "1.0"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PCFileName: "idprts2.ppd"
+*Product: "(iDPRT S2)"
+*Manufacturer: "iDPRT"
+*ModelName: "iDPRT S2"
+*ShortNickName: "iDPRT S2"
+*NickName: "iDPRT S2 Thermal Label Printer"
+*PSVersion: "(3010.000) 550"
+*LanguageLevel: "3"
+*ColorDevice: False
+*DefaultColorSpace: Gray
+*FileSystem: False
+*Throughput: "1"
+*LandscapeOrientation: Plus90
+*TTRasterizer: Type42
+*VariablePaperSize: True
+*% ── Device identification ──
+*% USB descriptor reports: MANUFACTURER:iDPRT;MODEL:S2;ACTIVE COMMAND:S1
+*1284DeviceID: "MFG:iDPRT;MDL:S2;CMD:S1;CLS:PRINTER;"
+*% ── CUPS driver settings ──
+*cupsVersion: 2.2
+*cupsModelNumber: 384
+*cupsManualCopies: True
+*cupsFilter: "application/vnd.cups-raster 100 rastertozj"
+*cupsLanguages: "en"
+*% ── Resolution ──
+*% 384 dots / 48 mm printable width = 8 dots/mm ≈ 203 DPI
+*OpenUI *Resolution/Resolution: PickOne
+*OrderDependency: 10 AnySetup *Resolution
+*DefaultResolution: 203x203dpi
+*Resolution 203x203dpi/203 DPI: "<</HWResolution[203 203]/cupsColorSpace 3/cupsBitsPerColor 1>>setpagedevice"
+*CloseUI: *Resolution
+*% ── Media sizes ──
+*%
+*% Paper width:     ~54 mm  = 153 pt  (total media width)
+*% Printable width: ~48 mm  = 136 pt  (384 dots @ 203 DPI)
+*% Side margins:    ~3 mm   =   8 pt  each
+*%
+*% Adjust these to match your label stock.  The printer supports
+*% continuous roll and individual labels.  Heights below cover
+*% common label sizes; CustomPageSize handles anything else.
+*%
+*OpenUI *PageSize/Media Size: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: X54MMY40MM
+*PageSize X54MMY25MM/54 x 25 mm: "<</PageSize[153 71]>>setpagedevice"
+*PageSize X54MMY30MM/54 x 30 mm: "<</PageSize[153 85]>>setpagedevice"
+*PageSize X54MMY40MM/54 x 40 mm: "<</PageSize[153 113]>>setpagedevice"
+*PageSize X54MMY50MM/54 x 50 mm: "<</PageSize[153 142]>>setpagedevice"
+*PageSize X54MMY80MM/54 x 80 mm: "<</PageSize[153 227]>>setpagedevice"
+*PageSize X54MMY100MM/54 x 100 mm: "<</PageSize[153 283]>>setpagedevice"
+*PageSize X54MMY200MM/54 x 200 mm: "<</PageSize[153 567]>>setpagedevice"
+*PageSize X54MMY1000MM/54 x 1000 mm (continuous): "<</PageSize[153 2835]>>setpagedevice"
+*CloseUI: *PageSize
+*OpenUI *PageRegion/Media Size: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: X54MMY40MM
+*PageRegion X54MMY25MM/54 x 25 mm: "<</PageSize[153 71]>>setpagedevice"
+*PageRegion X54MMY30MM/54 x 30 mm: "<</PageSize[153 85]>>setpagedevice"
+*PageRegion X54MMY40MM/54 x 40 mm: "<</PageSize[153 113]>>setpagedevice"
+*PageRegion X54MMY50MM/54 x 50 mm: "<</PageSize[153 142]>>setpagedevice"
+*PageRegion X54MMY80MM/54 x 80 mm: "<</PageSize[153 227]>>setpagedevice"
+*PageRegion X54MMY100MM/54 x 100 mm: "<</PageSize[153 283]>>setpagedevice"
+*PageRegion X54MMY200MM/54 x 200 mm: "<</PageSize[153 567]>>setpagedevice"
+*PageRegion X54MMY1000MM/54 x 1000 mm (continuous): "<</PageSize[153 2835]>>setpagedevice"
+*CloseUI: *PageRegion
+*DefaultImageableArea: X54MMY40MM
+*ImageableArea X54MMY25MM/54 x 25 mm: "8 0 145 71"
+*ImageableArea X54MMY30MM/54 x 30 mm: "8 0 145 85"
+*ImageableArea X54MMY40MM/54 x 40 mm: "8 0 145 113"
+*ImageableArea X54MMY50MM/54 x 50 mm: "8 0 145 142"
+*ImageableArea X54MMY80MM/54 x 80 mm: "8 0 145 227"
+*ImageableArea X54MMY100MM/54 x 100 mm: "8 0 145 283"
+*ImageableArea X54MMY200MM/54 x 200 mm: "8 0 145 567"
+*ImageableArea X54MMY1000MM/54 x 1000 mm (continuous): "8 0 145 2835"
+*DefaultPaperDimension: X54MMY40MM
+*PaperDimension X54MMY25MM/54 x 25 mm: "153 71"
+*PaperDimension X54MMY30MM/54 x 30 mm: "153 85"
+*PaperDimension X54MMY40MM/54 x 40 mm: "153 113"
+*PaperDimension X54MMY50MM/54 x 50 mm: "153 142"
+*PaperDimension X54MMY80MM/54 x 80 mm: "153 227"
+*PaperDimension X54MMY100MM/54 x 100 mm: "153 283"
+*PaperDimension X54MMY200MM/54 x 200 mm: "153 567"
+*PaperDimension X54MMY1000MM/54 x 1000 mm (continuous): "153 2835"
+*MaxMediaWidth: "153"
+*MaxMediaHeight: "2835"
+*HWMargins: 8 0 8 0
+*% ── Custom page size (catch-all) ──
+*CustomPageSize True: "pop pop pop <</PageSize[5 -2 roll]/ImagingBBox null>>setpagedevice"
+*ParamCustomPageSize Width: 1 points 100 153
+*ParamCustomPageSize Height: 2 points 28 2835
+*ParamCustomPageSize WidthOffset: 3 points 0 0
+*ParamCustomPageSize HeightOffset: 4 points 0 0
+*ParamCustomPageSize Orientation: 5 int 0 0
+*DefaultFont: Courier
+*% End of idprt-s2.ppd

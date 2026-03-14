@@ -1,0 +1,4 @@
+rastertozj
+*.o
+*.dSYM/
+.DS_Store
